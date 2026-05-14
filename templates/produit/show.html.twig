@@ -1,0 +1,69 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}{{ produit.nom }} - Administration{% endblock %}
+
+{% block breadcrumb_items %}
+<li class="breadcrumb-item"><a href="{{ path('produit_index') }}">Produits</a></li>
+<li class="breadcrumb-item active" aria-current="page">{{ produit.nom }}</li>
+{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-1">Détails du produit</h2>
+        <p class="text-muted mb-0">{{ produit.nom }}</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="bi bi-box-seam"></i> {{ produit.nom }}</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4 text-center mb-4">
+                {% if produit.image %}
+                    <img src="{{ asset(produit.image) }}" alt="{{ produit.nom }}" 
+                         class="img-fluid rounded shadow"
+                         style="max-height: 400px; object-fit: cover;">
+                {% else %}
+                    <div class="bg-light rounded p-5">
+                        <i class="bi bi-image text-muted" style="font-size: 5rem;"></i>
+                        <p class="text-muted mt-3">Aucune image disponible</p>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="col-md-8">
+                <table class="table table-bordered">
+                    <tr>
+                        <th style="width: 200px;"><i class="bi bi-hash"></i> ID</th>
+                        <td>{{ produit.id }}</td>
+                    </tr>
+                    <tr>
+                        <th><i class="bi bi-tag"></i> Nom</th>
+                        <td><strong>{{ produit.nom }}</strong></td>
+                    </tr>
+                    <tr>
+                        <th><i class="bi bi-currency-euro"></i> Prix</th>
+                        <td><strong class="text-success fs-4">{{ produit.prix|number_format(2, ',', ' ') }} €</strong></td>
+                    </tr>
+                    <tr>
+                        <th><i class="bi bi-card-text"></i> Description</th>
+                        <td>{{ produit.description|nl2br }}</td>
+                    </tr>
+                </table>
+
+                <div class="d-flex gap-2 mt-4">
+                    <a href="{{ path('produit_edit', {'id': produit.id}) }}" class="btn btn-warning">
+                        <i class="bi bi-pencil"></i> Modifier
+                    </a>
+                    <a href="{{ path('produit_index') }}" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Retour à la liste
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

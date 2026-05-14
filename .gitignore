@@ -1,0 +1,51 @@
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+
+###> symfony/swiftmailer-bundle ###
+/swiftmailer spool
+###< symfony/swiftmailer-bundle ###
+
+###> phpunit ###
+/phpunit.xml
+/.phpunit.result.cache
+###< phpunit ###
+
+###> doctrine/doctrine-bundle ###
+###< doctrine/doctrine-bundle ###
+
+###> symfony/mailer ###
+###< symfony/mailer ###
+
+### Editor directories and files ###
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+### OS generated files ###
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+### Symfony specific ###
+/node_modules/
+/public/uploads/
+*.log
+
+### Sensitive data ###
+.env
+composer.lock

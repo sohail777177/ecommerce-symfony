@@ -1,0 +1,106 @@
+{% extends 'boutique/base_boutique.html.twig' %}
+
+{% block title %}{{ produit.nom }} - Ma Boutique{% endblock %}
+
+{% block body %}
+<!-- Section Détails du produit -->
+<section class="py-5">
+    <div class="container">
+        <!-- Fil d'Ariane -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="{{ path('boutique_index') }}">
+                        <i class="bi bi-house-door"></i> Accueil
+                    </a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">{{ produit.nom }}</li>
+            </ol>
+        </nav>
+
+        <!-- Carte produit -->
+        <div class="card shadow-lg border-0">
+            <div class="card-body p-5">
+                <div class="row">
+                    <!-- Image du produit -->
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <div class="position-relative">
+                            {% if produit.image %}
+                                <img src="{{ asset(produit.image) }}" 
+                                     alt="{{ produit.nom }}" 
+                                     class="img-fluid rounded shadow"
+                                     style="width: 100%; max-height: 600px; object-fit: cover;">
+                            {% else %}
+                                <div class="bg-light rounded d-flex align-items-center justify-content-center" 
+                                     style="height: 500px;">
+                                    <div class="text-center">
+                                        <i class="bi bi-image text-muted" style="font-size: 6rem;"></i>
+                                        <p class="text-muted mt-3">Aucune image disponible</p>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Informations du produit -->
+                    <div class="col-lg-6">
+                        <div class="ps-lg-4">
+                            <h1 class="display-5 fw-bold mb-3">{{ produit.nom }}</h1>
+                            
+                            <!-- Prix -->
+                            <div class="mb-4">
+                                <span class="display-4 fw-bold text-success">
+                                    {{ produit.prix|number_format(2, ',', ' ') }} €
+                                </span>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <!-- Description -->
+                            <div class="mb-4">
+                                <h5 class="fw-bold mb-3">
+                                    <i class="bi bi-card-text"></i> Description
+                                </h5>
+                                <p class="lead text-muted">
+                                    {{ produit.description|nl2br }}
+                                </p>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <!-- ID Produit -->
+                            <div class="mb-4">
+                                <small class="text-muted">
+                                    <i class="bi bi-hash"></i> Référence: #{{ produit.id }}
+                                </small>
+                            </div>
+
+                            <!-- Boutons d'action -->
+                            <div class="d-grid gap-3">
+                                <a href="{{ path('boutique_index') }}" class="btn btn-outline-secondary btn-lg">
+                                    <i class="bi bi-arrow-left"></i> Retour à la boutique
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section produits similaires (optionnelle) -->
+        <div class="mt-5 pt-5">
+            <h3 class="fw-bold mb-4 text-center">
+                <i class="bi bi-star"></i> Vous aimerez aussi
+            </h3>
+            <p class="text-center text-muted">
+                Découvrez nos autres produits
+            </p>
+            <div class="text-center mt-4">
+                <a href="{{ path('boutique_index') }}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-grid"></i> Voir tous les produits
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

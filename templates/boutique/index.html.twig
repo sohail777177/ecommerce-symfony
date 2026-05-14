@@ -1,0 +1,108 @@
+{% extends 'boutique/base_boutique.html.twig' %}
+
+{% block title %}Ma Boutique en Ligne - Découvrez nos produits{% endblock %}
+
+{% block body %}
+<!-- En-tête (Masthead) -->
+<header class="masthead text-white text-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="mb-4">
+                    <i class="bi bi-shop"></i> Bienvenue sur Ma Boutique
+                </h1>
+                <p class="lead mb-4">
+                    Découvrez notre sélection de produits de qualité à des prix imbattables.
+                    Trouvez exactement ce que vous cherchez !
+                </p>
+                <a href="#produits" class="btn btn-lg btn-success">
+                    <i class="bi bi-arrow-down-circle"></i> Voir nos produits
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Section Produits -->
+<section id="produits" class="py-5">
+    <div class="container">
+        <!-- Titre de la section -->
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">
+                <i class="bi bi-box-seam"></i> Nos Produits
+            </h2>
+            <p class="text-muted">Explorez notre catalogue et trouvez votre bonheur</p>
+        </div>
+
+        {% if produits|length > 0 %}
+            <!-- Grille de produits -->
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                {% for produit in produits %}
+                <div class="col">
+                    <div class="card h-100 card-hover">
+                        <!-- Image du produit -->
+                        {% if produit.image %}
+                            <img src="{{ asset(produit.image) }}" 
+                                 class="card-img-top" 
+                                 alt="{{ produit.nom }}">
+                        {% else %}
+                            <div class="card-img-top bg-light d-flex align-items-center justify-content-center">
+                                <i class="bi bi-image text-muted" style="font-size: 4rem;"></i>
+                            </div>
+                        {% endif %}
+                        
+                        <!-- Contenu de la carte -->
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">{{ produit.nom }}</h5>
+                            <p class="card-text text-muted flex-grow-1">
+                                {{ produit.description|length > 100 ? produit.description[:100] ~ '...' : produit.description }}
+                            </p>
+                            
+                            <!-- Prix -->
+                            <div class="mb-3">
+                                <span class="price-tag">
+                                    {{ produit.prix|number_format(2, ',', ' ') }} €
+                                </span>
+                            </div>
+                            
+                            <!-- Bouton Voir les détails -->
+                            <a href="{{ path('boutique_show', {'id': produit.id}) }}" class="btn btn-primary">
+                                <i class="bi bi-eye"></i> Voir les détails
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <!-- Message si aucun produit -->
+            <div class="text-center py-5">
+                <i class="bi bi-inbox text-muted" style="font-size: 5rem;"></i>
+                <h3 class="mt-4 text-muted">Aucun produit disponible</h3>
+                <p class="text-muted">Revenez bientôt pour découvrir notre sélection !</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Section Call-to-Action -->
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h3 class="fw-bold mb-3">
+                    <i class="bi bi-gift"></i> Des offres spéciales vous attendent !
+                </h3>
+                <p class="mb-0 text-muted">
+                    Inscrivez-vous à notre newsletter pour recevoir nos meilleures offres et promotions exclusives.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                <button class="btn btn-success btn-lg">
+                    <i class="bi bi-envelope"></i> S'inscrire
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
